@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-black: #0A0A08;
+  --color-cream: #E8DFC8;
+  --color-dark-green: #1A3A2A;
+  --color-orange: #D4611A;
+  --color-deep-red: #8B1A1A;
+  --color-pink-accent: #D4607A;
+  --color-gold: #B8962E;
+  --color-off-white: #F2EDE0;
+
+  --font-display: "Impact", sans-serif;
+  --font-subheading: "Impact", sans-serif;
+  --font-body: "Courier New", Courier, monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-black);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-weight: 400;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* No rounded corners allowed */
+  * {
+    border-radius: 0 !important;
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-black);
+  }
+}
+
+@layer utilities {
+  .text-outline-pink {
+    -webkit-text-stroke: 2px var(--color-pink-accent);
+    color: transparent;
+  }
+
+  .text-outline-cream {
+    -webkit-text-stroke: 1px var(--color-cream);
+    color: transparent;
+  }
+  
+  .text-outline-black {
+    -webkit-text-stroke: 1px var(--color-black);
+    color: transparent;
+  }
+
+  .bg-halftone {
+    background-image: radial-gradient(var(--color-black) 2px, transparent 2px);
+    background-size: 8px 8px;
+  }
+
+  .scanlines {
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 0, 0, 0.15) 50%,
+      rgba(0, 0, 0, 0.15)
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  }
+  
+  .tape-strip {
+    background: rgba(232, 223, 200, 0.6);
+    mix-blend-mode: overlay;
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.1);
+  }
+}
+
+.glitch-flash:hover {
+  animation: glitch 0.1s linear infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0) }
+  20% { transform: translate(-2px, 1px) }
+  40% { transform: translate(-1px, -1px) }
+  60% { transform: translate(2px, 1px) }
+  80% { transform: translate(1px, -1px) }
+  100% { transform: translate(0) }
+}
